@@ -1145,7 +1145,9 @@ function generaProspetto(o, giorno, assenti, opts){
         // Vale anche per le ore in un gruppo di seconda lingua (3B·SP, 2B·FR): è sempre il sostegno nella classe.
         if(sost && st.t!=="AR"){
           const cl = st.det || st.a || st.classe;
-          if(opts.flag && new Set(opts.flag).has(a.nome+"|"+cl)){
+          /* il flag «intoccabile» presidia un caso grave: se il suo alunno è assente oggi non c'è nessun caso da presidiare, quindi niente affiancamento */
+          const alunnoAss = aaLibero(ctx.alunnoAssente, a.nome, st.t==="LINGUA"?st.classe:cl);
+          if(opts.flag && new Set(opts.flag).has(a.nome+"|"+cl) && !alunnoAss){
             slot.push({h, a:doc, classe:cl, tipo:"AFFIANCAMENTO", lingua:null});
           } else if((a.nome+"|"+h) in ovr){
             /* sostituzione chiesta a mano, anche se per regola non sarebbe dovuta:
