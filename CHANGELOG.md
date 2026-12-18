@@ -5,6 +5,9 @@ Si legge in alto nell'app, sotto il titolo. Da qui in avanti si aggiorna a ogni 
 
 ## Da qui in avanti (dettaglio certo)
 
+### 18.12.2026f — n. 133
+- **S²: «Copri con un docente non di sostegno»** (prima «Nessun sostegno spostato»). La classe non resta mai scoperta: SOStituto cerca un altro docente che non sia di sostegno (potenziamento, PVP/PCV, anche a pagamento). Se non ce n'è nessuno libero, la scelta non si applica e resta il sostegno di prima; in S² si legge «nessun altro libero: resta …» e in SOStituto il motivo «S²: nessun altro libero».
+
 ### 18.12.2026e — n. 132
 - **S²: modificabili anche i sostegni spostati scelti a mano.** Se in SOStituto si sceglie a mano un sostegno che lascia la sua classe per coprirne un'altra, in S² quella riga si può cambiare (altro sostegno libero o nessuno) e la scelta del responsabile del sostegno vince. Restano solo da leggere le righe in cui il sostegno non lascia la sua classe (sostegno della classe, o scelto a mano nella stessa classe). Se il sostegno scelto in S² non è più libero, resta la scelta a mano di SOStituto.
 
