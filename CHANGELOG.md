@@ -5,6 +5,11 @@ Si legge in alto nell'app, sotto il titolo. Da qui in avanti si aggiorna a ogni 
 
 ## Da qui in avanti (dettaglio certo)
 
+### 18.12.2026a — n. 128
+- **S² (S al quadrato): sostituzioni del sostegno.** Nuova app per il responsabile del sostegno, all'indirizzo `…/SOStituto/s2.html` (in SOStituto: Altro → «S² · Sostituzioni del sostegno»). Legge dal foglio condiviso, in sola lettura, l'orario, le assenze, gli alunni assenti e il prospetto del giorno. Per ogni ora di un sostegno assente propone chi lo copre. L'ordine: sostegno con l'alunno assente o con la classe in gita, sostegno a disposizione, potenziamento, sostegno spostato da una classe dove resta un altro sostegno, PVP/PCV, ora a pagamento, e per ultimo l'unico sostegno di un'altra classe. Per scelta predefinita non copre le ore con l'alunno assente, né quelle in cui in classe c'è già un altro sostegno (salvo i casi segnati non derogabili). Ogni riga si può cambiare a mano: automatico, copri, non coprire o un docente scelto. Nella stessa schermata si segnalano anche sostegni assenti e alunni assenti.
+- Le scelte si inviano in una scheda a parte del foglio («s2» e la vista leggibile «sostegno (S²)»), quindi non toccano mai i dati di SOStituto. SOStituto le riceve a ogni controllo del foglio: chi è mandato da S² risulta impegnato in quell'ora. Le ore di sostegno decise da S² escono dagli affiancamenti e compaiono nel riquadro «Sostegno: scelte di S²», anche in stampa, su WhatsApp e nel registro. Una scelta fatta a mano in SOStituto vince comunque. I sostegni che S² segnala assenti entrano da soli fra gli assenti (segno «S²»). Se S² invia scelte nuove dopo la generazione, il prospetto risulta «non aggiornato».
+- Serve lo script del foglio aggiornato (lettura `modo=s2` e scrittura `azione: "s2"`).
+
 ### 26.11.2026a — n. 127
 - **«Controlla ora» legge davvero la casella.** In Assenze note il pulsante chiede allo script di condivisione (`?modo=coda&leggi=1`) di far leggere subito la posta allo script «Permessi dalla mail» (sua web app, accesso «Solo io»), poi ricarica la coda e dice quante richieste nuove ha trovato. Il giro automatico ogni 6 ore resta.
 

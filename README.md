@@ -44,6 +44,10 @@ Un'ora di potenziamento può anche essere **sospesa** (il docente diventa indisp
 
 **Incompatibilità** — un docente che non può mai fare supplenza in una data classe (tipicamente un parente stretto di un alunno). Esclusione assoluta, vale per le sostituzioni dirette e per il potenziamento, automatico o a mano.
 
+## S² · Sostituzioni del sostegno
+
+All'indirizzo `s2.html` c'è S² («S al quadrato»), la versione per il responsabile del sostegno. Legge i dati di SOStituto dal foglio condiviso in sola lettura e propone chi copre le ore dei sostegni assenti: sostegni liberi, potenziamento, sostegni spostati, ore a pagamento. Le sue scelte vanno in una scheda a parte del foglio, e SOStituto le riceve: chi è mandato da S² non viene usato altrove.
+
 ## Uscite didattiche
 
 Si registrano a mano, oppure si importano da un foglio Google aggiornato dalla funzione strumentale viaggi — con le classi e gli accompagnatori già nel formato giusto, verificati contro l'orario prima di essere accettati.
