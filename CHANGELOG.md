@@ -5,6 +5,16 @@ Si legge in alto nell'app, sotto il titolo. Da qui in avanti si aggiorna a ogni 
 
 ## Da qui in avanti (dettaglio certo)
 
+### 18.12.2026c — n. 130
+- **S²: titolo «S² essequadro».** Dopo «S²» si legge «essequadro»: la «o» finale è il salvagente bianco e rosso.
+- **S²: il prospetto di SOStituto si può toccare, ma solo in parte.** Il prospetto del giorno è aperto da sé. Le righe con un docente di sostegno (assente o sostituto) sono in evidenza, le altre sbiadite. Si possono cambiare solo le righe segnate ✎:
+  - un sostegno **spostato dalla sua classe** per coprirne un'altra (criterio h): si può mandare un altro sostegno libero a quell'ora o nessuno («Nessun sostegno spostato»: decide SOStituto, la riga può restare scoperta);
+  - un **sostegno assente sostituito** (affiancamento): si può scegliere «Non sostituire».
+  - «Come in SOStituto» toglie la scelta.
+- Le alternative sono solo sostegni **non impegnati**: S² parte da quello che resta libero dopo il prospetto di SOStituto (sostituti, potenziamento in classe, scelte già fatte in S²). Lo stesso vale per le ore di sostegno decise in S²: con il prospetto già fatto, se manca un sostegno, S² sceglie solo fra chi non è impegnato.
+- Le scelte partono con «Invia a SOStituto» e si applicano alla prossima generazione del prospetto (il prospetto risulta «non aggiornato»). In S² ogni scelta mostra «applicata» oppure «alla prossima generazione». Una scelta fatta a mano in SOStituto vince sempre. In SOStituto il riquadro «S²» elenca le modifiche sul prospetto; le righe cambiate hanno il motivo «S² · …».
+- «Non sostituire» sul prospetto vale anche per le ore di sostegno calcolate da S²: quell'ora resta scoperta.
+
 ### 18.12.2026b — n. 129
 - **S²: salvagente nel titolo.** Accanto a «S²» c'è un piccolo salvagente bianco e rosso. È disegnato dall'app, non è un'emoji, quindi si vede uguale su ogni dispositivo e nei due temi.
 - **S²: il prospetto di SOStituto.** In «Sostegno», sotto le ore da coprire, il pulsante «📋 Prospetto di SOStituto» apre il prospetto già fatto in SOStituto per quel giorno: ora, classe, assente → chi lo sostituisce e perché, comprese le classi coperte dal potenziamento. Se il prospetto è ancora aperto in SOStituto si vede quello; altrimenti quello archiviato nel registro. È solo da leggere: per cambiarlo serve SOStituto.
