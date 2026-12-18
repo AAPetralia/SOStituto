@@ -5,6 +5,9 @@ Si legge in alto nell'app, sotto il titolo. Da qui in avanti si aggiorna a ogni 
 
 ## Da qui in avanti (dettaglio certo)
 
+### 18.12.2026e — n. 132
+- **S²: modificabili anche i sostegni spostati scelti a mano.** Se in SOStituto si sceglie a mano un sostegno che lascia la sua classe per coprirne un'altra, in S² quella riga si può cambiare (altro sostegno libero o nessuno) e la scelta del responsabile del sostegno vince. Restano solo da leggere le righe in cui il sostegno non lascia la sua classe (sostegno della classe, o scelto a mano nella stessa classe). Se il sostegno scelto in S² non è più libero, resta la scelta a mano di SOStituto.
+
 ### 18.12.2026d — n. 131
 - **S²: «Non sostituire» vince sempre.** Se il responsabile del sostegno sceglie di non sostituire un sostegno assente, la scelta vale anche quando in SOStituto quella sostituzione era stata scelta a mano: non sostituire è sempre un vantaggio. In S² anche quelle righe si possono toccare. Sulle righe del criterio h, invece, una scelta a mano in SOStituto continua a vincere.
 
