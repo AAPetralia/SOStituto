@@ -5,6 +5,9 @@ Si legge in alto nell'app, sotto il titolo. Da qui in avanti si aggiorna a ogni 
 
 ## Da qui in avanti (dettaglio certo)
 
+### 18.12.2026d — n. 131
+- **S²: «Non sostituire» vince sempre.** Se il responsabile del sostegno sceglie di non sostituire un sostegno assente, la scelta vale anche quando in SOStituto quella sostituzione era stata scelta a mano: non sostituire è sempre un vantaggio. In S² anche quelle righe si possono toccare. Sulle righe del criterio h, invece, una scelta a mano in SOStituto continua a vincere.
+
 ### 18.12.2026c — n. 130
 - **S²: titolo «S² essequadro».** Dopo «S²» si legge «essequadro»: la «o» finale è il salvagente bianco e rosso.
 - **S²: il prospetto di SOStituto si può toccare, ma solo in parte.** Il prospetto del giorno è aperto da sé. Le righe con un docente di sostegno (assente o sostituto) sono in evidenza, le altre sbiadite. Si possono cambiare solo le righe segnate ✎:

@@ -1162,15 +1162,16 @@ function generaProspetto(o, giorno, assenti, opts){
           const cl = st.det || st.a || st.classe;
           /* il flag «intoccabile» presidia un caso grave: se il suo alunno è assente oggi non c'è nessun caso da presidiare, quindi niente affiancamento */
           const alunnoAss = aaLibero(ctx.alunnoAssente, a.nome, st.t==="LINGUA"?st.classe:cl);
+          if(s2P[a.nome+"|"+h]===""){
+            /* S²: il responsabile del sostegno ha chiesto di non sostituire questo sostegno assente.
+               Vince su tutto, anche su una scelta a mano in SOStituto (non sostituire è sempre un vantaggio) */
+            s2Note.push({h, nome:a.nome, classe:cl, scelto:null, motivo:"non sostituire (S²)", prosp:true});
+            continue;
+          }
           const r2 = s2Mappa[a.nome+"|"+h];
           if(r2 && !((a.nome+"|"+h) in ovr)){
             /* deciso da S²: niente affiancamento qui (una scelta a mano in SOStituto vince comunque) */
             s2Note.push({h, nome:a.nome, classe:cl, scelto:r2.scelto||null, motivo:r2.motivo||""});
-            continue;
-          }
-          if(s2P[a.nome+"|"+h]==="" && !((a.nome+"|"+h) in ovr)){
-            /* S²: il responsabile del sostegno ha chiesto di non sostituire questo sostegno assente */
-            s2Note.push({h, nome:a.nome, classe:cl, scelto:null, motivo:"non sostituire (S²)", prosp:true});
             continue;
           }
           if(opts.flag && new Set(opts.flag).has(a.nome+"|"+cl) && !alunnoAss){
@@ -3667,8 +3668,8 @@ function azzeraPno(){
 
 /* ---- BACKUP e RIPRISTINO ---- */
 const BACKUP_VER = 1;
-const VERSIONE = "18.12.2026c";   /* aggiornare a ogni consegna: si legge in alto, sotto il titolo */
-const NUMERO_VERSIONE = 130;        /* contatore progressivo delle consegne (+1 a ogni consegna; la 16.10.2026c era la 89) */
+const VERSIONE = "18.12.2026d";   /* aggiornare a ogni consegna: si legge in alto, sotto il titolo */
+const NUMERO_VERSIONE = 131;        /* contatore progressivo delle consegne (+1 a ogni consegna; la 16.10.2026c era la 89) */
 function datiBackup(){
   return {
     app: "SOStituto", versione: BACKUP_VER,
@@ -8121,9 +8122,9 @@ function s2ProspRighe(iso){
     r.sost = dSost(r.assente) || dSost(r.tipoR==="c"?r.da:r.scelto);
     r.mod = "";
     if(r.tipoR==="n") r.mod="aff";
+    else if(r.tipoR==="s" && !r.annullata && /AFFIAN/i.test(r.tipo) && dSost(r.assente)) r.mod="aff";
     else if(r.tipoR==="s" && !r.manuale && !r.annullata){
-      if(/AFFIAN/i.test(r.tipo) && dSost(r.assente)) r.mod="aff";
-      else if(/^(sostegno spostato da|⚠ unico sostegno di|S² · )/.test(r.motivo||"") || /S²: nessun sostegno spostato/.test(r.motivo||"")) r.mod="h";
+      if(/^(sostegno spostato da|⚠ unico sostegno di|S² · )/.test(r.motivo||"") || /S²: nessun sostegno spostato/.test(r.motivo||"")) r.mod="h";
     }
   });
   tutte.forEach(r=>{ if(r.mod) r.sost=true; });   /* una riga che può cambiare coinvolge comunque un sostegno */
