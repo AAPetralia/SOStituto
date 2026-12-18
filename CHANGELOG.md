@@ -5,6 +5,9 @@ Si legge in alto nell'app, sotto il titolo. Da qui in avanti si aggiorna a ogni 
 
 ## Da qui in avanti (dettaglio certo)
 
+### 18.12.2026g — n. 134
+- **S²: la responsabile sceglie lei chi copre.** Su una riga con un sostegno spostato, «Copri con un docente non di sostegno» è ora un elenco: i docenti non di sostegno liberi a quell'ora (recupero, potenziamento, PVP/PCV, a pagamento…), con gli stessi criteri e lo stesso ordine di SOStituto, senza chi è già impegnato nel prospetto. Sotto, gli altri sostegni liberi. Se al momento della generazione il docente scelto non è più libero, resta la scelta di prima.
+
 ### 18.12.2026f — n. 133
 - **S²: «Copri con un docente non di sostegno»** (prima «Nessun sostegno spostato»). La classe non resta mai scoperta: SOStituto cerca un altro docente che non sia di sostegno (potenziamento, PVP/PCV, anche a pagamento). Se non ce n'è nessuno libero, la scelta non si applica e resta il sostegno di prima; in S² si legge «nessun altro libero: resta …» e in SOStituto il motivo «S²: nessun altro libero».
 

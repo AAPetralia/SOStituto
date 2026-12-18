@@ -1247,7 +1247,7 @@ function generaProspetto(o, giorno, assenti, opts){
     if(key in esitiMap || !s2P[key] || !s2Vince(s)) continue;
     const nome = s2P[key];
     const d = o.docenti.find(x=>x.nome===nome);
-    const p = d && isSost(d) && candidati(o, s.classe, giorno, s.h, s.a, ctx, s.lingua).find(x=>x[x.length-1]===nome);
+    const p = d && candidati(o, s.classe, giorno, s.h, s.a, ctx, s.lingua).find(x=>x[x.length-1]===nome);
     if(!p){                                        /* non più libero: resta la scelta a mano di SOStituto, se c'è */
       const m = override[key];
       if(m){
@@ -3702,8 +3702,8 @@ function azzeraPno(){
 
 /* ---- BACKUP e RIPRISTINO ---- */
 const BACKUP_VER = 1;
-const VERSIONE = "18.12.2026f";   /* aggiornare a ogni consegna: si legge in alto, sotto il titolo */
-const NUMERO_VERSIONE = 133;        /* contatore progressivo delle consegne (+1 a ogni consegna; la 16.10.2026c era la 89) */
+const VERSIONE = "18.12.2026g";   /* aggiornare a ogni consegna: si legge in alto, sotto il titolo */
+const NUMERO_VERSIONE = 134;        /* contatore progressivo delle consegne (+1 a ogni consegna; la 16.10.2026c era la 89) */
 function datiBackup(){
   return {
     app: "SOStituto", versione: BACKUP_VER,
@@ -8185,7 +8185,7 @@ function s2ProspSOSHtml(iso, info){
     if(mia!==undefined){
       const resta = mia==="" && r.mod==="h" && /S²: nessun altro libero/.test(r.motivo||"");
       const fatta = r.tipoR==="n" ? mia==="" : (mia==="" ? /S²: (docente non di sostegno|nessun sostegno spostato)/.test(r.motivo||"") : (r.scelto===mia && /^S² · /.test(r.motivo||"")));
-      const cosa = mia==="" ? (r.mod==="aff"?"non sostituire":"docente non di sostegno") : mia;
+      const cosa = mia==="" ? (r.mod==="aff"?"non sostituire":"un docente non di sostegno, scelto da SOStituto") : mia;
       attesa = `<br><small style="color:var(--teal)"><b>Tua scelta: ${esc(cosa)}</b>${resta?` · <b style="color:var(--red)">nessun altro libero: resta ${esc(r.scelto||"")}</b>`:fatta?" ✓ applicata in SOStituto":" · SOStituto la applica alla prossima generazione"}</small>`;
     } else if(r.tipoR==="n"){
       attesa = `<br><small style="color:var(--teal)">Hai annullato la tua scelta: SOStituto la toglie alla prossima generazione</small>`;
@@ -8209,22 +8209,29 @@ function s2PrOpzioni(r, i, mia, info){
     out += riga("Non sostituire","il sostegno assente resta senza sostituto","''",mia==="");
     return out+`</div>`;
   }
-  out += riga("Copri con un docente non di sostegno","SOStituto sceglie un altro docente, anche a pagamento; se non c'è nessuno resta il sostegno","''",mia==="");
-  /* gli altri sostegni liberi in quell'ora (non quello già proposto, non chi è impegnato altrove) */
-  const o=S.orario, ctx=info&&info.ctx;
+  /* chi è libero in quell'ora, con gli stessi criteri del motore di SOStituto, togliendo chi è già
+     impegnato nel prospetto (e in S²). Il sostegno proposto ora e la mia scelta tornano liberi. */
+  const o=S.orario, c2=info&&info.ctx;
   let alt=[];
-  if(o && ctx){
-    const occ=ctx.occ[r.h]||new Set(), via=[];
-    if(r.scelto && occ.has(r.scelto)){ occ.delete(r.scelto); via.push(r.scelto); }
-    if(mia && occ.has(mia)){ occ.delete(mia); via.push(mia); }
-    alt=s2Candidati(o, info.g, r.h, r.classe, ctx).filter(a=>{ const d=o.docenti.find(x=>x.nome===a.nome); return d && isSost(d) && a.nome!==r.scelto; });
-    via.forEach(n=>occ.add(n));
+  if(o && c2){
+    const occ=new Set(c2.occ[r.h]||[]); if(r.scelto) occ.delete(r.scelto); if(mia) occ.delete(mia);
+    const a=o.docenti.find(x=>x.nome===r.assente);
+    let rec={}; try{ rec=recuperiPerMotore(); }catch(e){}
+    const ctxM={ assenti:c2.assenti, assentiOre:c2.assentiOre, perMateria:contaMaterie(o), fatte:{}, recuperi:rec,
+      flag:new Set(S.flagOggi||[]), alunnoAssente:c2.alunni, pri:priorityMap(), occupati:{[info.g+"|"+r.h]:occ},
+      classeInGita:c2.classeInGita, classeDelegata:()=>false, accompagna:c2.accompagna };
+    if(a) alt=candidati(o, r.classe, info.g, r.h, a, ctxM, null)
+      .map(x=>({nome:x[x.length-1], motivo:x[x.length-2]}))
+      .filter(x=>x.nome!==r.scelto);
   }
-  S2.prCand=alt.map(a=>a.nome);
-  if(alt.length){
-    out += `<div class="alt-lbl">Un altro sostegno al posto di ${esc(r.scelto||"—")}:</div>`;
-    out += alt.map((a,j)=>`<div class="altrow" onclick="event.stopPropagation(); s2PrScegliCand(${i},${j})"><div class="altcol"><span>${esc(a.nome)}</span></div><span class="altmot">${mia===a.nome?"✓ in uso · ":""}${esc(a.motivo.replace(/^spostato da/,"sostegno spostato da"))}</span></div>`).join("");
-  } else out += `<div class="alt-lbl">Nessun altro sostegno libero a quest'ora.</div>`;
+  const isS=n=>{ const d=o&&o.docenti.find(x=>x.nome===n); return !!(d && isSost(d)); };
+  const nonS=alt.filter(x=>!isS(x.nome)), siS=alt.filter(x=>isS(x.nome));
+  S2.prCand=nonS.concat(siS).map(a=>a.nome);
+  const voce=(a,j)=>`<div class="altrow" onclick="event.stopPropagation(); s2PrScegliCand(${i},${j})"><div class="altcol"><span>${esc(a.nome)}</span></div><span class="altmot">${mia===a.nome?"✓ in uso · ":""}${esc(a.motivo)}</span></div>`;
+  out += `<div class="alt-lbl">Copri con un docente non di sostegno:</div>`;
+  out += nonS.length ? nonS.map((a,j)=>voce(a,j)).join("") : `<div class="altrow" style="cursor:default"><div class="altcol"><span><i>nessuno libero a quest'ora</i></span></div></div>`;
+  out += `<div class="alt-lbl">Oppure un altro sostegno al posto di ${esc(r.scelto||"—")}:</div>`;
+  out += siS.length ? siS.map((a,j)=>voce(a,nonS.length+j)).join("") : `<div class="altrow" style="cursor:default"><div class="altcol"><span><i>nessun altro sostegno libero</i></span></div></div>`;
   return out+`</div>`;
 }
 function s2PrApri(i){ const r=(S2.prRighe||[])[i]; if(!r) return; S2.prAperto = S2.prAperto===r.key ? "" : r.key; render(); }
